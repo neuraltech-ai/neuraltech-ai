@@ -63,6 +63,27 @@
         "tag": "Code Review",
         "read_minutes": 6
       }
+    },
+    {
+      "slug": "time_series_anomaly_detection_rolling_zscore",
+      "date": "2026-11-29",
+      "created": "2026-11-29T15:48:27+00:00",
+      "category": "Data Analytics",
+      "provider": "gemini:gemini-3.5-flash",
+      "cover": "assets/covers/time_series_anomaly_detection_rolling_zscore.jpg",
+      "image_prompt": "A clean visual diagram showing a glowing line graph of a time series with a sliding semi-transparent window highlighted over a segment, and red warning markers pinpointing outlier data spikes on a dark technical dashboard background. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "اكتشاف الشذوذ في السلاسل الزمنية باستخدام المقاييس المتحركة: دليل عملي",
+        "description": "تعلم كيفية اكتشاف القيم الشاذة في السلاسل الزمنية باستخدام تقنيات المتوسط المتحرك والانحراف المعياري لضمان جودة البيانات التشغيلية.",
+        "tag": "تحليل البيانات",
+        "read_minutes": 3
+      },
+      "en": {
+        "title": "Time Series Anomaly Detection Using Rolling Metrics: A Practical Guide",
+        "description": "Learn how to detect outliers in time series data using moving average and standard deviation techniques to ensure operational data quality.",
+        "tag": "Data Analysis",
+        "read_minutes": 4
+      }
     }
   ]
 }
