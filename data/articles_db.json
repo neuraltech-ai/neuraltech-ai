@@ -84,6 +84,27 @@
         "tag": "Data Analysis",
         "read_minutes": 4
       }
+    },
+    {
+      "slug": "secure_session_token_management_architecture",
+      "date": "2026-11-30",
+      "created": "2026-11-30T19:38:01+00:00",
+      "category": "Cybersecurity",
+      "provider": "gemini:gemini-3.5-flash",
+      "cover": "assets/covers/secure_session_token_management_architecture.jpg",
+      "image_prompt": "A secure digital environment showing glowing encrypted security tokens and cryptographic keys floating over a dark futuristic server architecture background, cyber security concept, realistic lighting. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "إدارة الجلسات الرقمية المشفرة: حماية الرموز وتفادي هجمات السرقة",
+        "description": "دليل عملي لبناء آلية آمنة لإدارة رموز الجلسات وتفادي ثغرات التخزين المحاذية للعميل وحمايتها من الاختطاف.",
+        "tag": "الأمن السيبراني",
+        "read_minutes": 4
+      },
+      "en": {
+        "title": "Encrypted Digital Session Management: Securing Tokens and Preventing Hijacking Attacks",
+        "description": "A practical guide to building secure token management, avoiding client-side storage vulnerabilities, and preventing session hijacking.",
+        "tag": "Cybersecurity",
+        "read_minutes": 3
+      }
     }
   ]
 }
