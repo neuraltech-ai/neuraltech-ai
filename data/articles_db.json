@@ -105,6 +105,27 @@
         "tag": "Cybersecurity",
         "read_minutes": 3
       }
+    },
+    {
+      "slug": "realtime_student_engagement_tracking_cv",
+      "date": "2026-12-01",
+      "created": "2026-12-01T06:10:09+00:00",
+      "category": "AI in Education",
+      "provider": "gemini:gemini-3.5-flash",
+      "cover": "assets/covers/realtime_student_engagement_tracking_cv.jpg",
+      "image_prompt": "A modern clean online classroom interface showing a student's face mesh points overlay with subtle graphical focus status indicators, glowing blue and soft orange metrics on a dark slate desktop screen setup. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "تحليل تشتت الانتباه في البيئات التعليمية الرقمية باستخدام الرؤية الحاسوبية",
+        "description": "دليل عملي لبناء نظام تقييم تشتت الانتباه وتتبع تركيز المتعلمين في المنصات التعليمية عبر الرؤية الحاسوبية ومعالجة الصور.",
+        "tag": "التعليم الذكي",
+        "read_minutes": 4
+      },
+      "en": {
+        "title": "Analyzing Attention Deficits in Digital Learning Environments Using Computer Vision",
+        "description": "A practical guide to building an attention assessment and focus tracking system for e-learning platforms using computer vision and image processing.",
+        "tag": "Smart Education",
+        "read_minutes": 4
+      }
     }
   ]
 }
