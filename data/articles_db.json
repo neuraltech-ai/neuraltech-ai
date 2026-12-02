@@ -126,6 +126,27 @@
         "tag": "Smart Education",
         "read_minutes": 4
       }
+    },
+    {
+      "slug": "synthetic_aperture_radar_ship_detection",
+      "date": "2026-12-02",
+      "created": "2026-12-02T03:07:28+00:00",
+      "category": "Computer Vision",
+      "provider": "gemini:gemini-3.5-flash",
+      "cover": "assets/covers/synthetic_aperture_radar_ship_detection.jpg",
+      "image_prompt": "A realistic satellite view of a dark blue stormy ocean with bright radar signal highlights surrounding a commercial vessel, showing glowing digital detection grids overlaid on the sea surface. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "معالجة صور الرادار ذي الفتحة الاصطناعية لتتبع الملاحة البحرية",
+        "description": "دليل تقني لشرح كيفية معالجة صور الرادار الفضائي وتطبيق خوارزميات التصفية واكتشاف السفن في البيئات البحرية المعقدة.",
+        "tag": "الرؤية الحاسوبية",
+        "read_minutes": 3
+      },
+      "en": {
+        "title": "Processing Synthetic Aperture Radar Images for Maritime Navigation Tracking",
+        "description": "A technical guide to satellite radar image processing, speckle noise filtering, and CFAR ship detection algorithms in complex maritime environments.",
+        "tag": "Computer Vision",
+        "read_minutes": 3
+      }
     }
   ]
 }
