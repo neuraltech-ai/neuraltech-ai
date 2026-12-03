@@ -147,6 +147,27 @@
         "tag": "Computer Vision",
         "read_minutes": 3
       }
+    },
+    {
+      "slug": "rag_retrieval_evaluation",
+      "date": "2026-12-03",
+      "created": "2026-12-03T08:03:53+00:00",
+      "category": "RAG & Semantic Search",
+      "provider": "pollinations:openai",
+      "cover": "assets/covers/rag_retrieval_evaluation.jpg",
+      "image_prompt": "A developer inspecting a semantic search evaluation dashboard with ranked document snippets, relevance indicators, and a connected language model pipeline on a computer screen, with no readable text. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "كيف تقيّم جودة الاسترجاع في أنظمة RAG قبل توليد الإجابة؟",
+        "description": "دليل عملي لبناء مجموعة اختبار وقياس دقة المقاطع المسترجعة، ثم تحسين البحث الدلالي قبل وصول السياق إلى النموذج.",
+        "tag": "أنظمة RAG",
+        "read_minutes": 5
+      },
+      "en": {
+        "title": "How to Evaluate Retrieval Quality in RAG Systems Before Generating an Answer",
+        "description": "A practical guide to building a test set, measuring the accuracy of retrieved passages, and improving semantic search before context reaches the model.",
+        "tag": "RAG Systems",
+        "read_minutes": 6
+      }
     }
   ]
 }
