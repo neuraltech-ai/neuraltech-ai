@@ -168,6 +168,27 @@
         "tag": "RAG Systems",
         "read_minutes": 6
       }
+    },
+    {
+      "slug": "quantization_and_edge_inference_optimization",
+      "date": "2026-12-04",
+      "created": "2026-12-04T15:09:12+00:00",
+      "category": "On-Device & Edge AI",
+      "provider": "gemini:gemini-3.5-flash",
+      "cover": "assets/covers/quantization_and_edge_inference_optimization.jpg",
+      "image_prompt": "A microchip placed on a sleek circuit board inside a smartphone, with glowing lines representing data compression from dense floating-point numbers to compact integers. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "تحسين استدلال الشبكات العصبية على الأجهزة الطرفية عبر التكميم الذكي",
+        "description": "دليل عملي لفهم تقنيات تكميم النماذج وتخفيض استهلاك الذاكرة لتشغيل نماذج الذكاء الاصطناعي على الأجهزة المدمجة بكفاءة.",
+        "tag": "ذكاء الأجهزة",
+        "read_minutes": 3
+      },
+      "en": {
+        "title": "Optimizing Neural Network Inference on Edge Devices via Smart Quantization",
+        "description": "A practical guide to model quantization and memory reduction techniques for running AI models efficiently on embedded hardware.",
+        "tag": "Edge Intelligence",
+        "read_minutes": 3
+      }
     }
   ]
 }
