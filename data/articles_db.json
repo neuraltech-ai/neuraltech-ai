@@ -189,6 +189,27 @@
         "tag": "Edge Intelligence",
         "read_minutes": 3
       }
+    },
+    {
+      "slug": "automated_task_queues_python_concurrency",
+      "date": "2026-12-05",
+      "created": "2026-12-05T15:48:53+00:00",
+      "category": "Automation & Productivity",
+      "provider": "gemini:gemini-3.5-flash",
+      "cover": "assets/covers/automated_task_queues_python_concurrency.jpg",
+      "image_prompt": "A modern software control room with glowing blue holographic displays showing organized data pipelines, flowing queues of light packets, dark sleek tech environment, clean aesthetic. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "بناء طوابير المهام المؤتمتة: إدارة معالجة البيانات الخلفية بكفاءة",
+        "description": "دليل عملي لفهم كيفية بناء طوابير المهام الخلفية وتنفيذ الأتمتة المتزامنة لزيادة كفاءة المعالجة وتقليل زمن الاستجابة في التطبيقات البرمجية.",
+        "tag": "الأتمتة والإنتاجية",
+        "read_minutes": 3
+      },
+      "en": {
+        "title": "Building Automated Task Queues: Efficient Background Data Processing",
+        "description": "A practical guide to building background task queues and implementing concurrent automation to boost processing efficiency and reduce latency.",
+        "tag": "Automation & Productivity",
+        "read_minutes": 3
+      }
     }
   ]
 }
