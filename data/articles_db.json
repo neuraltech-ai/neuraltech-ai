@@ -210,6 +210,27 @@
         "tag": "Automation & Productivity",
         "read_minutes": 3
       }
+    },
+    {
+      "slug": "dicom_medical_image_deidentification_pipeline",
+      "date": "2026-12-06",
+      "created": "2026-12-06T15:55:35+00:00",
+      "category": "AI in Healthcare",
+      "provider": "gemini:gemini-3.5-flash",
+      "cover": "assets/covers/dicom_medical_image_deidentification_pipeline.jpg",
+      "image_prompt": "A modern medical imaging software interface showing a stylized CT scan slice on a dark screen, with glowing data fields being filtered and replaced by anonymous code blocks, clean professional tech aesthetic. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "إخفاء الهوية في الصور الطبية: بناء أنظمة معالجة البيانات الصحية الممتثلة للخصوصية",
+        "description": "دليل عملي لتطوير خطوط معالجة صور DICOM الطبية وتجريدها من البيانات الشخصية لتجهيزها لتدريب نماذج التعلم العميق مع احترام الخصوصية.",
+        "tag": "الذكاء الاصطناعي الطبي",
+        "read_minutes": 3
+      },
+      "en": {
+        "title": "Anonymizing Medical Imaging: Building Privacy-Compliant Healthcare Data Pipelines",
+        "description": "A practical guide to anonymizing DICOM medical imaging pipelines to prepare data safely for deep learning model training.",
+        "tag": "Medical AI",
+        "read_minutes": 3
+      }
     }
   ]
 }
