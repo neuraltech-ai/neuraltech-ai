@@ -231,6 +231,27 @@
         "tag": "Medical AI",
         "read_minutes": 3
       }
+    },
+    {
+      "slug": "ai_fairness_mitigation_algorithmic_bias",
+      "date": "2026-12-07",
+      "created": "2026-12-07T19:59:41+00:00",
+      "category": "AI Ethics & Governance",
+      "provider": "gemini:gemini-3.8-flash",
+      "cover": "assets/covers/ai_fairness_mitigation_algorithmic_bias.jpg",
+      "image_prompt": "A modern software control room with a glowing translucent balance scale overlaid on geometric data graphs and network nodes, representing fair algorithmic decision-making in deep blue and warm amber tones. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "العدالة الخوارزمية في الإنتاج: قياس الانحياز وتخفيفه برمجياً",
+        "description": "دليل هندسي لقياس الانحياز الخوارزمي في نماذج التعلم الآلي وتطبيق معايير التكافؤ الإحصائي لضمان قرارات منصفة وقابلة للتدقيق.",
+        "tag": "حوكمة الذكاء الاصطناعي",
+        "read_minutes": 4
+      },
+      "en": {
+        "title": "Algorithmic Fairness in Production: Quantifying and Mitigating Bias Programmatically",
+        "description": "An engineering guide to measuring bias in ML models and applying statistical parity metrics to achieve fair, auditable automated decisions.",
+        "tag": "AI Governance",
+        "read_minutes": 3
+      }
     }
   ]
 }
