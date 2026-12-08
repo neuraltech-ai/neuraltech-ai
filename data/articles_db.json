@@ -252,6 +252,27 @@
         "tag": "AI Governance",
         "read_minutes": 3
       }
+    },
+    {
+      "slug": "tree_of_thoughts_llm_reasoning",
+      "date": "2026-12-08",
+      "created": "2026-12-08T04:40:36+00:00",
+      "category": "LLMs & Reasoning",
+      "provider": "gemini:gemini-3.5-flash",
+      "cover": "assets/covers/tree_of_thoughts_llm_reasoning.jpg",
+      "image_prompt": "A clean visual depiction of a decision tree structure rendered as glowing white paths branching out over a dark technical grid background, representing multi-path algorithmic reasoning. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "شجرة الأفكار (Tree of Thoughts): توسيع مسارات الاستدلال في نماذج اللغة",
+        "description": "تعرف على تقنية شجرة الأفكار وكيف تتيح لنماذج اللغة البحث في مسارات متعددة وتقييم خياراتها لحل المشكلات المعقدة.",
+        "tag": "الذكاء الاصطناعي",
+        "read_minutes": 3
+      },
+      "en": {
+        "title": "Tree of Thoughts (ToT): Expanding Reasoning Paths in Language Models",
+        "description": "Discover how the Tree of Thoughts framework enables language models to search multiple reasoning paths and evaluate options to solve complex problems.",
+        "tag": "Artificial Intelligence",
+        "read_minutes": 3
+      }
     }
   ]
 }
