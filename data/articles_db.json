@@ -273,6 +273,27 @@
         "tag": "Artificial Intelligence",
         "read_minutes": 3
       }
+    },
+    {
+      "slug": "agentic_memory_architectures_context_management",
+      "date": "2026-12-09",
+      "created": "2026-12-09T01:30:01+00:00",
+      "category": "AI Agents",
+      "provider": "gemini:gemini-3.8-flash",
+      "cover": "assets/covers/agentic_memory_architectures_context_management.jpg",
+      "image_prompt": "A modern minimalist server rack with transparent glowing modules representing structured layered memory banks, illuminated with cool blue and cyan fiber optic pathways, high technology workspace atmosphere. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "معمارية ذاكرة الوكلاء الأذكياء: إدارة السياق بين الاستدعاءات المتكررة",
+        "description": "دليل معماري لكيفية بناء طبقات الذاكرة قصيرة وطويلة المدى للوكلاء الأذكياء، والحد من استهلاك نافذة السياق بكفاءة برمجية.",
+        "tag": "الوكلاء الأذكياء",
+        "read_minutes": 3
+      },
+      "en": {
+        "title": "AI Agent Memory Architecture: Managing Context Across Iterative Calls",
+        "description": "An architectural guide to building short- and long-term memory tiers for AI agents, efficiently curbing context window consumption in production systems.",
+        "tag": "Autonomous Agents",
+        "read_minutes": 3
+      }
     }
   ]
 }
