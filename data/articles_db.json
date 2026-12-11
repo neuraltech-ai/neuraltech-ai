@@ -315,6 +315,27 @@
         "tag": "Software Engineering",
         "read_minutes": 3
       }
+    },
+    {
+      "slug": "cohort_retention_analysis_pipeline_python",
+      "date": "2026-12-11",
+      "created": "2026-12-11T07:49:38+00:00",
+      "category": "Data Analytics",
+      "provider": "gemini:gemini-flash-latest",
+      "cover": "assets/covers/cohort_retention_analysis_pipeline_python.jpg",
+      "image_prompt": "A modern workspace desk featuring a monitor displaying a structured cohort retention heatmap with clean gradient blocks, surrounded by a notebook with analytical diagrams, in soft warm indoor lighting. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "تحليل المجموعات المتعاقبة وسلوك الاحتفاظ بالعملاء برمجياً",
+        "description": "دليل عملي لفهم وتطبيق تحليل المجموعات المتعاقبة (Cohort Analysis) لتتبع دورة حياة المستخدمين ومعدلات الاستبقاء بدقة.",
+        "tag": "تحليل البيانات",
+        "read_minutes": 3
+      },
+      "en": {
+        "title": "Programmatically Analyzing Cohorts and Customer Retention Behavior",
+        "description": "A practical guide to implementing Cohort Analysis from scratch to accurately track user lifecycles and retention rates without external analytics tools.",
+        "tag": "Data Analytics",
+        "read_minutes": 3
+      }
     }
   ]
 }
