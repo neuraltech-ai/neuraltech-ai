@@ -336,6 +336,27 @@
         "tag": "Data Analytics",
         "read_minutes": 3
       }
+    },
+    {
+      "slug": "securing_software_supply_chain_sbom",
+      "date": "2026-12-12",
+      "created": "2026-12-12T07:53:55+00:00",
+      "category": "Cybersecurity",
+      "provider": "gemini:gemini-3.8-flash",
+      "cover": "assets/covers/securing_software_supply_chain_sbom.jpg",
+      "image_prompt": "A digital supply chain blueprint showing illuminated software modules and nodes connected on a secure server grid with glowing cryptographic padlocks. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "تأمين سلسلة توريد البرمجيات: توليد وفحص قائمة مكونات البرمجيات برمجياً",
+        "description": "دليل عملي لفهم مخاطر التبعيات المفتوحة المصدر وأتمتة فحص قائمة مكونات البرمجيات (SBOM) للحد من الثغرات الأمنية الخفية.",
+        "tag": "الأمن السيبراني",
+        "read_minutes": 4
+      },
+      "en": {
+        "title": "Securing the Software Supply Chain: Programmatic SBOM Generation and Verification",
+        "description": "Learn how to assess open-source dependency risks and automate Software Bill of Materials (SBOM) audits to mitigate hidden supply chain vulnerabilities.",
+        "tag": "Cybersecurity",
+        "read_minutes": 4
+      }
     }
   ]
 }
