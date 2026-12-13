@@ -357,6 +357,27 @@
         "tag": "Cybersecurity",
         "read_minutes": 4
       }
+    },
+    {
+      "slug": "bayesian_knowledge_tracing_adaptive_learning",
+      "date": "2026-12-13",
+      "created": "2026-12-13T06:06:41+00:00",
+      "category": "AI in Education",
+      "provider": "gemini:gemini-3.8-flash",
+      "cover": "assets/covers/bayesian_knowledge_tracing_adaptive_learning.jpg",
+      "image_prompt": "A modern digital dashboard in a software interface displaying an adaptive learning curve with probability nodes connected along a student's progress pathway, clean geometric layout with a soft blue and dark gray palette. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "تتبع المعرفة البايزي: نمذجة استيعاب المفاهيم برمجياً في المنصات التعليمية",
+        "description": "دليل عملي لفهم وتطبيق خوارزمية تتبع المعرفة البايزي (BKT) لتقدير مستوى إتقان الطلاب وتخصيص التمارين بدقة.",
+        "tag": "التعليم الذكي",
+        "read_minutes": 3
+      },
+      "en": {
+        "title": "Bayesian Knowledge Tracing: Programmatically Modeling Student Concept Mastery in EdTech",
+        "description": "A practical guide to implementing Bayesian Knowledge Tracing (BKT) to assess student mastery and personalize learning exercises dynamically.",
+        "tag": "Smart Education",
+        "read_minutes": 3
+      }
     }
   ]
 }
