@@ -378,6 +378,27 @@
         "tag": "Smart Education",
         "read_minutes": 3
       }
+    },
+    {
+      "slug": "optical_flow_motion_estimation_fundamentals",
+      "date": "2026-12-14",
+      "created": "2026-12-14T05:57:16+00:00",
+      "category": "Computer Vision",
+      "provider": "gemini:gemini-3.8-flash",
+      "cover": "assets/covers/optical_flow_motion_estimation_fundamentals.jpg",
+      "image_prompt": "A technical schematic representation of computer vision motion analysis, featuring overlapping transparent frames of an urban street with colorful directional motion vectors and gradient arrows indicating movement patterns. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "تقدير الحركة بالتدفق الضوئي: المبادئ الرياضية والتطبيق العملي",
+        "description": "دليل تقني لشرح خوارزميات التدفق الضوئي وتقدير متجهات الحركة بين الإطارات المتعاقبة برمجياً دون مكتبات خارجية.",
+        "tag": "رؤية حاسوبية",
+        "read_minutes": 3
+      },
+      "en": {
+        "title": "Motion Estimation via Optical Flow: Mathematical Foundations and Implementation",
+        "description": "Explore the mathematics of optical flow and implement basic motion vector estimation between consecutive frames using Python's standard library.",
+        "tag": "Computer Vision",
+        "read_minutes": 3
+      }
     }
   ]
 }
