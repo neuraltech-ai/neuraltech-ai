@@ -399,6 +399,27 @@
         "tag": "Computer Vision",
         "read_minutes": 3
       }
+    },
+    {
+      "slug": "hybrid_search_reciprocal_rank_fusion",
+      "date": "2026-12-15",
+      "created": "2026-12-15T02:15:58+00:00",
+      "category": "RAG & Semantic Search",
+      "provider": "gemini:gemini-3.8-flash",
+      "cover": "assets/covers/hybrid_search_reciprocal_rank_fusion.jpg",
+      "image_prompt": "A clean split-screen visualization of two distinct data streams converging into a single ordered stream, with glowing node coordinates on one side and structured text keywords on the other, merging on a sleek modern digital workstation. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "البحث الهجين في أنظمة RAG: دمج المطابقة اللفظية والبحث الدلالي بخوارزمية RRF",
+        "description": "دليل عملي لبناء محرك بحث هجين يجمع بين دقة الكلمات المفتاحية وعمق التضمين الشعاعي لتحسين استرجاع سياق نماذج اللغة.",
+        "tag": "أنظمة RAG",
+        "read_minutes": 4
+      },
+      "en": {
+        "title": "Hybrid Search in RAG Systems: Combining Lexical Matching and Semantic Search via RRF",
+        "description": "Learn how to build a hybrid search engine combining keyword precision and vector embeddings using Reciprocal Rank Fusion to enhance LLM context retrieval.",
+        "tag": "RAG Systems",
+        "read_minutes": 4
+      }
     }
   ]
 }
