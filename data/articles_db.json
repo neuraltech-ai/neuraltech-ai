@@ -420,6 +420,27 @@
         "tag": "RAG Systems",
         "read_minutes": 4
       }
+    },
+    {
+      "slug": "structured_pruning_neural_networks_edge",
+      "date": "2026-12-16",
+      "created": "2026-12-16T02:31:56+00:00",
+      "category": "On-Device & Edge AI",
+      "provider": "gemini:gemini-3.8-flash",
+      "cover": "assets/covers/structured_pruning_neural_networks_edge.jpg",
+      "image_prompt": "A modern microcontroller board with a glowing miniature processor sitting on an engineering wooden desk, showing subtle geometric wireframe layers being sliced and condensed into a compact form. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "التقليم الهيكلي للشبكات العصبية: تسريع النماذج على الأجهزة الطرفية",
+        "description": "دليل عملي لفهم وتطبيق تقنية التقليم الهيكلي لتقليص حجم النماذج العصبية وتسريع استدلالها على الأجهزة الطرفية المحدودة الموارد.",
+        "tag": "ذكاء طرفي",
+        "read_minutes": 3
+      },
+      "en": {
+        "title": "Structured Pruning for Neural Networks: Accelerating Models on Edge Devices",
+        "description": "A practical guide to understanding and applying structured pruning to reduce model size and accelerate inference on resource-constrained edge devices.",
+        "tag": "Edge AI",
+        "read_minutes": 3
+      }
     }
   ]
 }
