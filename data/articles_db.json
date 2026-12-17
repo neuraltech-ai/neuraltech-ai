@@ -441,6 +441,27 @@
         "tag": "Edge AI",
         "read_minutes": 3
       }
+    },
+    {
+      "slug": "event_driven_idempotent_webhook_automation",
+      "date": "2026-12-17",
+      "created": "2026-12-17T20:05:37+00:00",
+      "category": "Automation & Productivity",
+      "provider": "gemini:gemini-3.8-flash",
+      "cover": "assets/covers/event_driven_idempotent_webhook_automation.jpg",
+      "image_prompt": "A modern minimalist server rack with glowing soft green and blue fiber optic cables arranged in clean parallel tracks symbolizing smooth and unrepeated data flow, soft ambient lighting, clean tech background. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "أتمتة معالجة خطافات الويب مع ضمان عدم التكرار البرمجي",
+        "description": "دليل عملي لبناء مسارات أتمتة مستقرة لمعالجة خطافات الويب وتفادي تكرار العمليات عبر مفاتيح عدم التكرار وذاكرة التخزين المؤقت.",
+        "tag": "أتمتة العمليات",
+        "read_minutes": 4
+      },
+      "en": {
+        "title": "Automating Webhook Processing with Built-in Idempotency",
+        "description": "A practical guide to building robust webhook automation pipelines that prevent duplicate execution using idempotency keys and caching.",
+        "tag": "Process Automation",
+        "read_minutes": 4
+      }
     }
   ]
 }
