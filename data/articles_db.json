@@ -462,6 +462,27 @@
         "tag": "Process Automation",
         "read_minutes": 4
       }
+    },
+    {
+      "slug": "ecg_arrhythmia_rule_based_detection",
+      "date": "2026-12-19",
+      "created": "2026-12-19T12:36:50+00:00",
+      "category": "AI in Healthcare",
+      "provider": "gemini:gemini-3.8-flash",
+      "cover": "assets/covers/ecg_arrhythmia_rule_based_detection.jpg",
+      "image_prompt": "A modern medical monitor displaying a crisp glowing electrocardiogram waveform with highlighted R-peak markers, surrounded by soft laboratory lighting and technical biomedical equipment. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "كشف اضطرابات نظم القلب برمجياً: معالجة إشارات التخطيط الكهربائي وتحديد مركب QRS",
+        "description": "دليل عملي لفهم واستخراج الخصائص الحيوية من إشارات تخطيط القلب الكهربائي برمجياً وكشف التغيرات غير الطبيعية بدقة وهندسة واضحة.",
+        "tag": "الذكاء الاصطناعي الطبي",
+        "read_minutes": 3
+      },
+      "en": {
+        "title": "Programmatic Arrhythmia Detection: ECG Signal Processing and QRS Complex Extraction",
+        "description": "Learn how to process raw ECG signals, detect QRS complexes, and identify cardiac arrhythmias using programmatic signal processing techniques.",
+        "tag": "Medical AI",
+        "read_minutes": 3
+      }
     }
   ]
 }
