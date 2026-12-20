@@ -483,6 +483,27 @@
         "tag": "Medical AI",
         "read_minutes": 3
       }
+    },
+    {
+      "slug": "ai_governance_auditing_decision_provenance",
+      "date": "2026-12-20",
+      "created": "2026-12-20T12:44:30+00:00",
+      "category": "AI Ethics & Governance",
+      "provider": "gemini:gemini-flash-latest",
+      "cover": "assets/covers/ai_governance_auditing_decision_provenance.jpg",
+      "image_prompt": "A modern technological server room with a digital glowing chain of translucent cryptographic ledger blocks connecting to a clean dashboard displaying transparent algorithmic decision metrics. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "أصل القرارات التوليدية: هندسة سجلات التدقيق وإثبات الملكية في أنظمة الذكاء الاصطناعي",
+        "description": "دليل عملي لتصميم سجلات تدقيق متينة وغير قابلة للتلاعب لتتبع قرارات نماذج الذكاء الاصطناعي وإثبات أصل المخرجات للامتثال التنظيمي والمساءلة.",
+        "tag": "حوكمة الذكاء الاصطناعي",
+        "read_minutes": 3
+      },
+      "en": {
+        "title": "Provenance of Generative Decisions: Designing Tamper-Proof Audit Logs in AI Systems",
+        "description": "Learn to design tamper-proof audit logs to track AI model inferences, establish provenance, and maintain regulatory compliance and governance.",
+        "tag": "AI Governance",
+        "read_minutes": 3
+      }
     }
   ]
 }
