@@ -504,6 +504,27 @@
         "tag": "AI Governance",
         "read_minutes": 3
       }
+    },
+    {
+      "slug": "backtracking_verifier_llm_reasoning",
+      "date": "2026-12-21",
+      "created": "2026-12-21T22:49:40+00:00",
+      "category": "LLMs & Reasoning",
+      "provider": "gemini:gemini-flash-latest",
+      "cover": "assets/covers/backtracking_verifier_llm_reasoning.jpg",
+      "image_prompt": "A clean isometric workspace displaying a glowing digital decision tree with bifurcating branches, where some dead-end pathways fade into dark red while a correct golden sequence of logical nodes advances forward progressively. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "الاستدلال التراجعي في نماذج اللغة: بناء مدقق خطوة بخطوة لمنع تراكم الأخطاء",
+        "description": "دليل عملي لبناء آلية تراجع واستدلال خطوة بخطوة مع نموذج لغوي، لمنع تفشي الهلوسة في المسائل المنطقية والبرمجية المعقدة.",
+        "tag": "نماذج اللغة",
+        "read_minutes": 4
+      },
+      "en": {
+        "title": "Backtracking Reasoning in LLMs: Building Step-by-Step Verifiers to Stop Compounding Errors",
+        "description": "A practical guide to building backtracking and step-by-step verification pipelines with LLMs to eliminate hallucinations in complex reasoning tasks.",
+        "tag": "Language Models",
+        "read_minutes": 4
+      }
     }
   ]
 }
