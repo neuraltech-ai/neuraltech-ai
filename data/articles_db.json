@@ -525,6 +525,27 @@
         "tag": "Language Models",
         "read_minutes": 4
       }
+    },
+    {
+      "slug": "multi_agent_consensus_voting_mechanisms",
+      "date": "2026-12-22",
+      "created": "2026-12-22T21:08:00+00:00",
+      "category": "AI Agents",
+      "provider": "gemini:gemini-3.5-flash",
+      "cover": "assets/covers/multi_agent_consensus_voting_mechanisms.jpg",
+      "image_prompt": "A modern futuristic control room with three distinct glowing holographic robotic avatars sitting around a circular glass table, projecting illuminated voting charts and data nodes into the center. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "آليات الإجماع والتصويت في أنظمة الوكلاء الأذكياء المتعددة",
+        "description": "كيفية تطبيق بروتوكولات الإجماع والتصويت المرجح لتنسيق اتخاذ القرار بين وكلاء الذكاء الاصطناعي وتقليل الأخطاء الفردية.",
+        "tag": "الوكلاء الأذكياء",
+        "read_minutes": 3
+      },
+      "en": {
+        "title": "Consensus and Voting Mechanisms in Multi-Agent AI Systems",
+        "description": "Learn how to implement consensus protocols and weighted voting to coordinate decision-making among AI agents and reduce individual errors.",
+        "tag": "AI Agents",
+        "read_minutes": 3
+      }
     }
   ]
 }
