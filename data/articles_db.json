@@ -546,6 +546,27 @@
         "tag": "AI Agents",
         "read_minutes": 3
       }
+    },
+    {
+      "slug": "llm_output_parsing_validation_techniques",
+      "date": "2026-12-23",
+      "created": "2026-12-23T14:07:55+00:00",
+      "category": "AI Software Engineering",
+      "provider": "gemini:gemini-3.5-flash",
+      "cover": "assets/covers/llm_output_parsing_validation_techniques.jpg",
+      "image_prompt": "A modern software development workspace showing a glowing digital schema architecture diagram intersecting with structured JSON code blocks on dark glass displays. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "التحقق من صحة مخرجات النماذج اللغوية: بناء واجهات برمجية آمنة وموثوقة",
+        "description": "استكشف كيفية تقييد وهيكلة مخرجات النماذج اللغوية الكبيرة وضمان سلامتها لتكامل سلس في البيئات الإنتاجية.",
+        "tag": "هندسة البرمجيات",
+        "read_minutes": 3
+      },
+      "en": {
+        "title": "Validating LLM Outputs: Building Safe and Reliable APIs",
+        "description": "Learn how to constrain and structure Large Language Model outputs to ensure data safety and seamless integration into production environments.",
+        "tag": "Software Engineering",
+        "read_minutes": 3
+      }
     }
   ]
 }

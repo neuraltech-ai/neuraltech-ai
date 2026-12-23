@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التحقق من صحة مخرجات النماذج اللغوية: بناء واجهات برمجية آمنة وموثوقة | نيورال تك</title>
+    <meta name="description" content="استكشف كيفية تقييد وهيكلة مخرجات النماذج اللغوية الكبيرة وضمان سلامتها لتكامل سلس في البيئات الإنتاجية.">
+    <link rel="canonical" href="https://neuraltech-ai.github.io/neuraltech-ai/post_llm_output_parsing_validation_techniques_ar.html">
+    <link rel="alternate" hreflang="ar" href="https://neuraltech-ai.github.io/neuraltech-ai/post_llm_output_parsing_validation_techniques_ar.html">
+    <link rel="alternate" hreflang="en" href="https://neuraltech-ai.github.io/neuraltech-ai/post_llm_output_parsing_validation_techniques_en.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="التحقق من صحة مخرجات النماذج اللغوية: بناء واجهات برمجية آمنة وموثوقة">
+    <meta property="og:description" content="استكشف كيفية تقييد وهيكلة مخرجات النماذج اللغوية الكبيرة وضمان سلامتها لتكامل سلس في البيئات الإنتاجية.">
+    <meta property="og:url" content="https://neuraltech-ai.github.io/neuraltech-ai/post_llm_output_parsing_validation_techniques_ar.html">
+    <meta property="article:published_time" content="2026-12-23">
+    <style>
+        :root {
+            --bg-main: #0b1120;
+            --bg-card: #151f32;
+            --bg-elevated: #1e293b;
+            --card-border: #26354d;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --heading-color: #60a5fa;
+            --accent: #3b82f6;
+            --badge-bg: rgba(16, 185, 129, 0.12);
+            --badge-text: #10b981;
+            --tag-bg: rgba(59, 130, 246, 0.14);
+            --tag-text: #60a5fa;
+            --code-bg: #070b14;
+        }
+        body.light-mode {
+            --bg-main: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-elevated: #f8fafc;
+            --card-border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --heading-color: #1d4ed8;
+            --accent: #2563eb;
+            --badge-bg: rgba(16, 185, 129, 0.12);
+            --badge-text: #059669;
+            --tag-bg: rgba(37, 99, 235, 0.1);
+            --tag-text: #2563eb;
+            --code-bg: #0f172a;
+        }
+        * { box-sizing: border-box; }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0 0 95px 0;
+            line-height: 1.75;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        header {
+            background: var(--bg-card);
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+        .brand-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--heading-color);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.25;
+        }
+        .header-actions { display: flex; align-items: center; gap: 10px; }
+        .btn-store {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: #ffffff !important;
+            padding: 8px 16px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+            white-space: nowrap;
+        }
+        .btn-nav {
+            background: var(--bg-elevated);
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+            padding: 7px 13px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+        .theme-btn {
+            background: var(--bg-elevated);
+            border: 1px solid var(--card-border);
+            color: #fbbf24;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 17px;
+        }
+        .telemetry-bar {
+            max-width: 960px;
+            margin: 14px auto 0 auto;
+            padding: 0 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .telemetry-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--card-border);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+            display: inline-block;
+        }
+        .lang-tabs {
+            display: inline-flex;
+            background: var(--bg-card);
+            border: 1px solid var(--card-border);
+            border-radius: 30px;
+            padding: 3px;
+            gap: 4px;
+        }
+        .lang-tab {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .lang-tab.active { background: var(--accent); color: #ffffff; }
+        .search-bar-wrap {
+            max-width: 960px;
+            margin: 14px auto 4px auto;
+            padding: 0 16px;
+        }
+        .search-input {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 11px 16px;
+            border-radius: 14px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-input:focus { border-color: var(--accent); }
+        .container { max-width: 960px; margin: 18px auto; padding: 0 16px; }
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 22px;
+        }
+        .article-card {
+            background: var(--bg-card);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .article-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(59, 130, 246, 0.18); }
+        .card-thumb { width: 100%; height: 205px; object-fit: cover; display: block; border-bottom: 1px solid var(--card-border); background: #1e293b; }
+        .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+        .card-meta-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+        .tag-pill { background: var(--tag-bg); color: var(--tag-text); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+        .audit-badge { background: var(--badge-bg); color: var(--badge-text); padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+        .card-title { font-size: 19px; font-weight: 800; color: var(--heading-color); margin: 0 0 10px 0; line-height: 1.45; }
+        .card-desc { color: var(--text-muted); font-size: 14.5px; line-height: 1.7; margin: 0 0 18px 0; flex: 1; }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--card-border); font-size: 13px; color: var(--text-muted); }
+        .read-link { color: var(--heading-color); font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+        .post-container { max-width: 820px; margin: 22px auto; padding: 0 16px; }
+        .post-card { background: var(--bg-card); border: 1px solid var(--card-border); border-radius: 18px; padding: 24px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2); }
+        .post-hero { width: 100%; height: 310px; object-fit: cover; border-radius: 14px; margin-bottom: 20px; border: 1px solid var(--card-border); background: #1e293b; }
+        .post-h1 { font-size: 25px; font-weight: 800; color: var(--heading-color); line-height: 1.45; margin: 12px 0; }
+        .takeaways-box { background: rgba(59, 130, 246, 0.08); border-right: 4px solid var(--accent); border-radius: 12px; padding: 18px 20px; margin: 22px 0; }
+        html[dir="ltr"] .takeaways-box { border-right: none; border-left: 4px solid var(--accent); }
+        .takeaways-box h3 { margin: 0 0 10px 0; color: var(--heading-color); font-size: 17px; }
+        .takeaways-box ul { margin: 0; padding-inline-start: 20px; color: var(--text-main); }
+        .takeaways-box li { margin-bottom: 8px; line-height: 1.7; }
+        .post-content h2 { color: var(--heading-color); font-size: 20px; margin-top: 28px; margin-bottom: 10px; }
+        .post-content p { color: var(--text-main); font-size: 16px; line-height: 1.9; margin-bottom: 16px; }
+        .code-wrapper { position: relative; margin: 20px 0; }
+        .copy-btn { position: absolute; top: 10px; right: 10px; background: #1e293b; color: #cbd5e1; border: 1px solid #475569; border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+        pre { background: var(--code-bg); color: #38bdf8; padding: 18px; border-radius: 12px; border: 1px solid #334155; overflow-x: auto; direction: ltr; text-align: left; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; line-height: 1.6; }
+        .discussion-box { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--card-border); }
+        .discussion-input { width: 100%; background: var(--bg-elevated); border: 1px solid var(--card-border); color: var(--text-main); padding: 12px 14px; border-radius: 10px; margin-bottom: 12px; font-size: 14px; outline: none; }
+        .btn-submit { background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; border: none; padding: 11px 22px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; }
+        #nt-ai-wrapper { position: fixed; bottom: 18px; left: 18px; z-index: 99999; }
+        #nt-ai-trigger { background: linear-gradient(135deg, #0f172a, #1e293b); color: #f8fafc; border: 1.5px solid #3b82f6; border-radius: 50px; padding: 10px 18px; font-weight: 700; font-size: 13.5px; cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); display: inline-flex; align-items: center; gap: 8px; }
+        #nt-ai-window { display: none; position: fixed; bottom: 72px; left: 16px; width: 355px; max-width: calc(100vw - 32px); height: 470px; background: #0f172a; color: #f8fafc; border-radius: 16px; border: 1px solid #334155; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7); flex-direction: column; overflow: hidden; z-index: 100000; }
+        .chat-chips { display: flex; gap: 6px; padding: 8px 10px; background: #151f32; overflow-x: auto; border-top: 1px solid #26354d; white-space: nowrap; }
+        .chat-chip { background: rgba(59, 130, 246, 0.15); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); border-radius: 20px; padding: 4px 10px; font-size: 11.5px; cursor: pointer; font-weight: 600; transition: all 0.2s; }
+        .chat-chip:hover { background: #2563eb; color: #fff; }
+        footer { text-align: center; padding: 28px 16px 12px 16px; color: var(--text-muted); font-size: 13.5px; border-top: 1px solid var(--card-border); margin-top: 40px; }
+        footer a { color: var(--heading-color); text-decoration: none; }
+    
+        .post-meta { color: var(--text-muted); font-size: 14px; margin: 4px 0 6px; }
+        .post-content code { background: var(--bg-elevated); padding: 1px 6px; border-radius: 5px; direction: ltr; unicode-bidi: isolate; font-size: .9em; }
+        .post-content strong { color: var(--heading-color); }
+        .ai-note { margin-top: 28px; padding: 12px 16px; border-radius: 12px; background: var(--bg-elevated); border: 1px dashed var(--card-border); color: var(--text-muted); font-size: 13.5px; line-height: 1.8; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="brand-title">
+        <span>⚡ نيورال تك |</span>
+        <span>NeuralTech AI</span>
+    </a>
+    <div class="header-actions">
+        <a href="post_llm_output_parsing_validation_techniques_en.html" class="btn-nav">🌐 English</a>
+        <a href="index.html" class="btn-nav">🏠 الرئيسية</a>
+        <button id="theme-toggle-btn" class="theme-btn" onclick="toggleThemeMode()" title="تبديل المظهر">☀️</button>
+    </div>
+</header>
+
+<div class="post-container">
+    <article class="post-card">
+        <img src="assets/covers/llm_output_parsing_validation_techniques.jpg" alt="التحقق من صحة مخرجات النماذج اللغوية: بناء واجهات برمجية آمنة وموثوقة" class="post-hero" width="1280" height="720">
+        <div class="card-meta-top">
+            <span class="tag-pill">هندسة البرمجيات</span>
+            <span class="audit-badge">✍️ كُتب بمساعدة الذكاء الاصطناعي</span>
+        </div>
+        <h1 class="post-h1">التحقق من صحة مخرجات النماذج اللغوية: بناء واجهات برمجية آمنة وموثوقة</h1>
+        <div class="post-meta">📅 <time datetime="2026-12-23">2026-12-23</time> • ⏱️ وقت القراءة: 3 دقائق</div>
+        <div class="telemetry-pill" id="nt-stats" style="display:none"></div>
+        <div class="takeaways-box">
+            <h3>💡 أبرز النقاط</h3>
+            <ul>
+            <li>فهم تحديات التعامل مع المخرجات غير المحددة في النماذج اللغوية الكبيرة.</li>
+            <li>استخدام آليات التحقق الصارم لضمان مطابقة البيانات للبنى المتوقعة مثل JSON.</li>
+            <li>تطبيق استراتيجية إعادة المحاولة والتصحيح الذاتي عند حدوث أخطاء التنسيق.</li>
+            <li>بناء فاحص مخصص باستخدام بايثون لضمان موثوقية واجهات البرمجة.</li>
+            </ul>
+        </div>
+        <div class="post-content">
+            <h2>تحدي اللايُقينية في النماذج اللغوية الكبيرة</h2>
+            <p>تُعد النماذج اللغوية الكبيرة (Large Language Models) أدوات قوية لتوليد النصوص وفهم السياق، لكن طبيعتها الاحتمالية تطرح تحدياً كبيراً عند دمجها في أنظمة برمجية تتطلب مخرجات محددة وبناءً دقيقاً. عند بناء واجهات برمجة التطبيقات (APIs) أو الأنظمة التي تعتمد على المعالجة الآلية، تؤدي مخرجات النموذج غير المتوقعة إلى توقف النظام أو حدوث أخطاء أثناء فك الضغط (Parsing).</p>
+            <p>لحل هذه المشكلة، يعتمد مهندسو البرمجيات على تقنيات الهيكلة الصارمة (Structured Outputs) والتحقق من صحة البيانات (Data Validation). يضمن ذلك تحويل النصوص الحرة الناتجة عن الذكاء الاصطناعي إلى كائنات برمجية قابلة للاستهلاك المباشر بواسطة قواعد البيانات أو الخدمات الأخرى دون تدخل بشري.</p>
+            <h2>استراتيجيات هيكلة المخرجات والتحقق الصارم</h2>
+            <p>تتنوع الأساليب المستخدمة لضمان سلامة البيانات المخرجة، وتستند معظمها إلى فرض مخططات بيانات محددة (Schemas). يمكن توجيه النموذج عبر هندسة الأوامر (Prompt Engineering) للتعديل على نمط التوليد، ولكن الطبقة الأهم تكمن في البرمجيات الوسيطة التي تفحص الاستجابة فور ورودها.</p>
+            <p>تعتمد الطبقة البرمجية على التحقق من مطابقة النص لمخطط مفترض (Such as JSON Schema)، وفي حال اكتشاف أي خطأ في البنية أو نوع البيانات، يتم رفض الاستجابة أو إرسال تغذية راجعة آلياً للنموذج لإعادة التوليد، وهو ما يُعرف بحلقة التصحيح الذاتي (Self-Correction Loop).</p>
+            <h2>إدارة الأخطاء وحلقات التصحيح الآلي</h2>
+            <p>تُعتبر إدارة الاستثناءات جزئياً جزءاً أساسياً من بناء أنظمة برمجية متينة بالذكاء الاصطناعي. بدلاً من تفشيل العملية بالكامل عند فشل التحقق، يتم التقاط الخطأ وتحديد موقعه، ثم صياغة أمر جديد يحتفظ بالاستجابة الخاطئة ورسالة الخطأ الدقيقة لتنبيه النموذج بالخلل.</p>
+            <p>تساهم هذه الدورة في رفع نسبة نجاح المعالجة في البيئات الإنتاجية الحية، حيث تتيح للأنظمة التكيف مع الهفوات البسيطة في التنسيق وإصلاحها لحظياً دون التأثير على استقرار التطبيق النهائي.</p>
+            <h2>التطبيق العملي: محرك فحص ومعالجة المخرجات</h2>
+            <p>لتحقيق ذلك عملياً، يمكن بناء فاحص برمجي بسيط ينفذ عملية التحقق من بنية المخرجات واستخراج البيانات منها بصفة آمنة. يعتمد المحرك على محاولة فك شفرة الاستجابة، ثم التحقق من حقول محددة ومطابقتها لأنواعها المتوقعة.</p>
+            <p>يوضح المثال البرمجي التالي كيفية استخراج كائن JSON من نص قد يحتوي على حشو لفظي، ثم التحقق من سلامة البنية وإعادة بنية بيانات نظيفة جاهزة للاستخدام.</p>
+        </div>
+        <div class="post-content">
+            <h2>🐍 مثال عملي بلغة بايثون</h2>
+            <p>يقوم كود بايثون باستخراج الجزء المنسق كـ JSON من استجابة نصية باستخدام التعابير النمطية، ثم يفحص مطابقة الحقول والأنواع للمخطط المحدد بدقة. يضمن الكود التعامل الآمن مع الأخطاء وإعادة رسائل واضحة في حال وجود خلل في التنسيق.</p>
+        </div>
+        <div class="code-wrapper">
+            <button class="copy-btn" onclick="copyArticleCode(this)">Copy</button>
+            <pre><code>import json
+import re
+
+def extract_and_validate_json(raw_response: str, required_keys: dict) -&gt; tuple[bool, dict | str]:
+    &quot;&quot;&quot;
+    تستخرج هذه الدالة النص المنسق كـ JSON من استجابة النموذج وتتحقق من صحة الأنواع.
+    &quot;&quot;&quot;
+    # البحث عن كتلة JSON داخل النص باستخدام التعابير النمطية
+    json_match = re.search(r&#x27;\{.*\}&#x27;, raw_response, re.DOTALL)
+    if not json_match:
+        return False, &quot;لم يتم العثور على كائن JSON صالح في النص&quot;
+    
+    try:
+        data = json.loads(json_match.group(0))
+    except json.JSONDecodeError as e:
+        return False, f&quot;فشل في فك تشفير JSON: {str(e)}&quot;
+    
+    # التحقق من وجود الحقول المطلوبة وأنواعها
+    for key, expected_type in required_keys.items():
+        if key not in data:
+            return False, f&quot;الحقل المطلوب &#x27;{key}&#x27; غير موجود&quot;
+        if not isinstance(data[key], expected_type):
+            return False, f&quot;الحقل &#x27;{key}&#x27; يجب أن يكون من نوع {expected_type.__name__}&quot;
+            
+    return True, data
+
+# محاكاة استجابة من نموذج لغوي تحتوي على حشو نصي و JSON
+mock_llm_output = &quot;&quot;&quot;
+بالتأكيد! إليك البيانات المطلوبة بالشكل المحدد:
+{
+    &quot;task_id&quot;: 1024,
+    &quot;status&quot;: &quot;completed&quot;,
+    &quot;confidence_score&quot;: 0.95
+}
+أتمنى أن يكون هذا مفيداً.
+&quot;&quot;&quot;
+
+# تعريف المخطط المتوقع
+schema = {
+    &quot;task_id&quot;: int,
+    &quot;status&quot;: str,
+    &quot;confidence_score&quot;: float
+}
+
+# تنفيذ التحقق
+is_valid, result = extract_and_validate_json(mock_llm_output, schema)
+
+if is_valid:
+    print(&quot;تم التحقق بنجاح:&quot;, result)
+else:
+    print(&quot;خطأ في التحقق:&quot;, result)</code></pre>
+        </div>
+        <div class="ai-note">كُتب هذا المقال آلياً بالذكاء الاصطناعي ضمن النشر اليومي لموقع نيورال تك، وقد يحتوي أخطاء. جرّب الكود وتحقق منه قبل استعماله في مشاريعك، ويمكنك سؤال المساعد ✨ عن أي جزء.</div>
+    </article>
+</div>
+
+<footer>
+    © 2026 نيورال تك | NeuralTech AI — <a href="https://payhip.com/Youstor" target="_blank" rel="noopener">المتجر الرقمي</a>
+</footer>
+
+<script>
+function toggleThemeMode(){document.body.classList.toggle('light-mode');var l=document.body.classList.contains('light-mode');try{localStorage.setItem('nt_theme',l?'light':'dark');}catch(e){}var b=document.getElementById('theme-toggle-btn');if(b)b.textContent=l?'🌙':'☀️';}
+(function(){try{if(localStorage.getItem('nt_theme')==='light'){document.body.classList.add('light-mode');var b=document.getElementById('theme-toggle-btn');if(b)b.textContent='🌙';}}catch(e){}})();
+function copyArticleCode(btn){var c=btn.parentElement.querySelector('code');if(!c||!navigator.clipboard)return;navigator.clipboard.writeText(c.innerText).then(function(){var o=btn.textContent;btn.textContent='Copied ✓';setTimeout(function(){btn.textContent=o;},1500);});}
+</script>
+<script src="nt-chat.js" defer></script>
+<script src="nt-stats.js" defer></script>
+</body>
+</html>
