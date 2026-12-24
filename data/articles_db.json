@@ -567,6 +567,27 @@
         "tag": "Software Engineering",
         "read_minutes": 3
       }
+    },
+    {
+      "slug": "user_funnel_leakage_analysis_python",
+      "date": "2026-12-24",
+      "created": "2026-12-24T14:10:45+00:00",
+      "category": "Data Analytics",
+      "provider": "gemini:gemini-3.5-flash",
+      "cover": "assets/covers/user_funnel_leakage_analysis_python.jpg",
+      "image_prompt": "A clean visual diagram of a digital analytics sales funnel glowing on a dark modern monitor, showing data points dropping off at sequential stages with analytical charts in the background. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "تحليل تسرب المستخدمين في مسارات التحويل: بناء أنظمة التتبع البرمجي",
+        "description": "تعلم كيفية تحليل مسارات التحويل في المنتجات الرقمية وتحديد نقاط تسرب المستخدمين برمجيًا باستخدام خوارزميات التتبع المباشر.",
+        "tag": "تحليل البيانات",
+        "read_minutes": 3
+      },
+      "en": {
+        "title": "Analyzing User Funnel Leakage: Building Programmatic Tracking Systems",
+        "description": "Learn how to analyze conversion funnels in digital products and programmatically identify user drop-off points using sequential event tracking algorithms.",
+        "tag": "Data Analytics",
+        "read_minutes": 4
+      }
     }
   ]
 }
