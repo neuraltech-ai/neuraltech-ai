@@ -588,6 +588,27 @@
         "tag": "Data Analytics",
         "read_minutes": 4
       }
+    },
+    {
+      "slug": "securing_software_supply_chain_with_in",
+      "date": "2026-12-25",
+      "created": "2026-12-25T14:08:01+00:00",
+      "category": "Cybersecurity",
+      "provider": "gemini:gemini-3.5-flash",
+      "cover": "assets/covers/securing_software_supply_chain_with_in.jpg",
+      "image_prompt": "A modern software build pipeline rendered as a secure glowing blue chain of digital nodes, with cryptographic padlock icons protecting each step on a dark technical background. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "تأمين سلسلة توريد البرمجيات: حماية النزاهة باستخدام أطر التحقق الرقمي",
+        "description": "تعرف على كيفية حماية سلسلة توريد البرمجيات من هجمات الحقن والتعديل عبر متابعة خطوات البناء والتحقق من النزاهة برمجياً.",
+        "tag": "الأمن السيبراني",
+        "read_minutes": 3
+      },
+      "en": {
+        "title": "Securing the Software Supply Chain: Safeguarding Integrity with Digital Verification Frameworks",
+        "description": "Learn how to protect your software supply chain from injection and tampering attacks by tracking build steps and programmatically verifying integrity.",
+        "tag": "Cybersecurity",
+        "read_minutes": 3
+      }
     }
   ]
 }
