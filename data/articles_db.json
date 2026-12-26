@@ -609,6 +609,27 @@
         "tag": "Cybersecurity",
         "read_minutes": 3
       }
+    },
+    {
+      "slug": "item_response_theory_adaptive_testing",
+      "date": "2026-12-26",
+      "created": "2026-12-26T13:33:39+00:00",
+      "category": "AI in Education",
+      "provider": "gemini:gemini-3.5-flash",
+      "cover": "assets/covers/item_response_theory_adaptive_testing.jpg",
+      "image_prompt": "A modern software interface displaying dynamic statistical charts and logistic curves for adaptive learning test results, dark blue tech style background with clean code elements. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "نظرية الاستجابة للمفردة (IRT): بناء أنظمة التقييم التكيفي في منصات التعليم",
+        "description": "تعلم كيفية قياس مستوى معرفة المتعلمين بدقة واستخدام نظرية الاستجابة للمفردة لخلق اختبارات تكيفية تناسب قدرة كل طالب.",
+        "tag": "التعليم الذكي",
+        "read_minutes": 3
+      },
+      "en": {
+        "title": "Item Response Theory (IRT): Building Adaptive Assessment Systems in E-Learning Platforms",
+        "description": "Learn how to accurately measure student knowledge and use Item Response Theory to build adaptive tests tailored to individual learner ability.",
+        "tag": "Smart Education",
+        "read_minutes": 3
+      }
     }
   ]
 }
