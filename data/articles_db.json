@@ -630,6 +630,27 @@
         "tag": "Smart Education",
         "read_minutes": 3
       }
+    },
+    {
+      "slug": "computer_vision_edge_device_quantization",
+      "date": "2026-12-27",
+      "created": "2026-12-27T13:54:21+00:00",
+      "category": "Computer Vision",
+      "provider": "pollinations:openai",
+      "cover": "assets/covers/computer_vision_edge_device_quantization.jpg",
+      "image_prompt": "English only: one sentence describing a concrete visual scene that represents THIS article's topic, no text in the image. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "ضبط دقة الشبكات العصبية: تسريع النماذج على حواف الحوسبة",
+        "description": "استراتيجيات عملية لضبط الدقة (Quantization) لتحقيق أداء أسرع وكفاءة أعلى على الأجهزة المحدودة",
+        "tag": "هاردوير",
+        "read_minutes": 6
+      },
+      "en": {
+        "title": "Neural Network Precision Tuning: Accelerating Models on Edge Computing",
+        "description": "Practical strategies for adjusting precision (Quantization) to achieve faster performance and higher efficiency on limited devices",
+        "tag": "Hardware",
+        "read_minutes": 6
+      }
     }
   ]
 }
