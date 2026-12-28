@@ -651,6 +651,27 @@
         "tag": "Hardware",
         "read_minutes": 6
       }
+    },
+    {
+      "slug": "parent_document_retrieval_rag_architecture",
+      "date": "2026-12-28",
+      "created": "2026-12-28T17:00:56+00:00",
+      "category": "RAG & Semantic Search",
+      "provider": "gemini:gemini-3.5-flash",
+      "cover": "assets/covers/parent_document_retrieval_rag_architecture.jpg",
+      "image_prompt": "A modern data flow diagram featuring small text fragments mapping via bright blue connection lines to larger document nodes inside a glowing database system. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "استرجاع المستند الفائق: حل إشكالية السياق والقطع في أنظمة RAG",
+        "description": "استراتيجية تقطيع المستندات الكبيرة إلى أجزاء صغيرة للبحث الدلالي ثم إعادة ربطها بالمستند الفائق لرفع دقة أنظمة توليد النصوص.",
+        "tag": "البحث الدلالي",
+        "read_minutes": 3
+      },
+      "en": {
+        "title": "Parent Document Retrieval: Solving Context Fragmentation and Chunking Issues in RAG Systems",
+        "description": "A strategy for chunking large documents for semantic search and linking them back to parent documents to improve text generation accuracy.",
+        "tag": "Semantic Search",
+        "read_minutes": 3
+      }
     }
   ]
 }
