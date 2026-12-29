@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فك التشفير التخميني: تسريع النماذج اللغوية محلياً على الأجهزة المحدودة | نيورال تك</title>
+    <meta name="description" content="دليل هندسي لتسريع استدلال النماذج اللغوية الكبيرة على الأجهزة الطرفية عبر فك التشفير التخميني دون التأثير على جودة المخرجات.">
+    <link rel="canonical" href="https://neuraltech-ai.github.io/neuraltech-ai/post_memory_efficient_speculative_decoding_edge_llm_ar.html">
+    <link rel="alternate" hreflang="ar" href="https://neuraltech-ai.github.io/neuraltech-ai/post_memory_efficient_speculative_decoding_edge_llm_ar.html">
+    <link rel="alternate" hreflang="en" href="https://neuraltech-ai.github.io/neuraltech-ai/post_memory_efficient_speculative_decoding_edge_llm_en.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="فك التشفير التخميني: تسريع النماذج اللغوية محلياً على الأجهزة المحدودة">
+    <meta property="og:description" content="دليل هندسي لتسريع استدلال النماذج اللغوية الكبيرة على الأجهزة الطرفية عبر فك التشفير التخميني دون التأثير على جودة المخرجات.">
+    <meta property="og:url" content="https://neuraltech-ai.github.io/neuraltech-ai/post_memory_efficient_speculative_decoding_edge_llm_ar.html">
+    <meta property="article:published_time" content="2026-12-29">
+    <style>
+        :root {
+            --bg-main: #0b1120;
+            --bg-card: #151f32;
+            --bg-elevated: #1e293b;
+            --card-border: #26354d;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --heading-color: #60a5fa;
+            --accent: #3b82f6;
+            --badge-bg: rgba(16, 185, 129, 0.12);
+            --badge-text: #10b981;
+            --tag-bg: rgba(59, 130, 246, 0.14);
+            --tag-text: #60a5fa;
+            --code-bg: #070b14;
+        }
+        body.light-mode {
+            --bg-main: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-elevated: #f8fafc;
+            --card-border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --heading-color: #1d4ed8;
+            --accent: #2563eb;
+            --badge-bg: rgba(16, 185, 129, 0.12);
+            --badge-text: #059669;
+            --tag-bg: rgba(37, 99, 235, 0.1);
+            --tag-text: #2563eb;
+            --code-bg: #0f172a;
+        }
+        * { box-sizing: border-box; }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0 0 95px 0;
+            line-height: 1.75;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        header {
+            background: var(--bg-card);
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+        .brand-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--heading-color);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.25;
+        }
+        .header-actions { display: flex; align-items: center; gap: 10px; }
+        .btn-store {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: #ffffff !important;
+            padding: 8px 16px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+            white-space: nowrap;
+        }
+        .btn-nav {
+            background: var(--bg-elevated);
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+            padding: 7px 13px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+        .theme-btn {
+            background: var(--bg-elevated);
+            border: 1px solid var(--card-border);
+            color: #fbbf24;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 17px;
+        }
+        .telemetry-bar {
+            max-width: 960px;
+            margin: 14px auto 0 auto;
+            padding: 0 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .telemetry-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--card-border);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+            display: inline-block;
+        }
+        .lang-tabs {
+            display: inline-flex;
+            background: var(--bg-card);
+            border: 1px solid var(--card-border);
+            border-radius: 30px;
+            padding: 3px;
+            gap: 4px;
+        }
+        .lang-tab {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .lang-tab.active { background: var(--accent); color: #ffffff; }
+        .search-bar-wrap {
+            max-width: 960px;
+            margin: 14px auto 4px auto;
+            padding: 0 16px;
+        }
+        .search-input {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 11px 16px;
+            border-radius: 14px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-input:focus { border-color: var(--accent); }
+        .container { max-width: 960px; margin: 18px auto; padding: 0 16px; }
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 22px;
+        }
+        .article-card {
+            background: var(--bg-card);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .article-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(59, 130, 246, 0.18); }
+        .card-thumb { width: 100%; height: 205px; object-fit: cover; display: block; border-bottom: 1px solid var(--card-border); background: #1e293b; }
+        .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+        .card-meta-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+        .tag-pill { background: var(--tag-bg); color: var(--tag-text); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+        .audit-badge { background: var(--badge-bg); color: var(--badge-text); padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+        .card-title { font-size: 19px; font-weight: 800; color: var(--heading-color); margin: 0 0 10px 0; line-height: 1.45; }
+        .card-desc { color: var(--text-muted); font-size: 14.5px; line-height: 1.7; margin: 0 0 18px 0; flex: 1; }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--card-border); font-size: 13px; color: var(--text-muted); }
+        .read-link { color: var(--heading-color); font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+        .post-container { max-width: 820px; margin: 22px auto; padding: 0 16px; }
+        .post-card { background: var(--bg-card); border: 1px solid var(--card-border); border-radius: 18px; padding: 24px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2); }
+        .post-hero { width: 100%; height: 310px; object-fit: cover; border-radius: 14px; margin-bottom: 20px; border: 1px solid var(--card-border); background: #1e293b; }
+        .post-h1 { font-size: 25px; font-weight: 800; color: var(--heading-color); line-height: 1.45; margin: 12px 0; }
+        .takeaways-box { background: rgba(59, 130, 246, 0.08); border-right: 4px solid var(--accent); border-radius: 12px; padding: 18px 20px; margin: 22px 0; }
+        html[dir="ltr"] .takeaways-box { border-right: none; border-left: 4px solid var(--accent); }
+        .takeaways-box h3 { margin: 0 0 10px 0; color: var(--heading-color); font-size: 17px; }
+        .takeaways-box ul { margin: 0; padding-inline-start: 20px; color: var(--text-main); }
+        .takeaways-box li { margin-bottom: 8px; line-height: 1.7; }
+        .post-content h2 { color: var(--heading-color); font-size: 20px; margin-top: 28px; margin-bottom: 10px; }
+        .post-content p { color: var(--text-main); font-size: 16px; line-height: 1.9; margin-bottom: 16px; }
+        .code-wrapper { position: relative; margin: 20px 0; }
+        .copy-btn { position: absolute; top: 10px; right: 10px; background: #1e293b; color: #cbd5e1; border: 1px solid #475569; border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+        pre { background: var(--code-bg); color: #38bdf8; padding: 18px; border-radius: 12px; border: 1px solid #334155; overflow-x: auto; direction: ltr; text-align: left; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; line-height: 1.6; }
+        .discussion-box { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--card-border); }
+        .discussion-input { width: 100%; background: var(--bg-elevated); border: 1px solid var(--card-border); color: var(--text-main); padding: 12px 14px; border-radius: 10px; margin-bottom: 12px; font-size: 14px; outline: none; }
+        .btn-submit { background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; border: none; padding: 11px 22px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; }
+        #nt-ai-wrapper { position: fixed; bottom: 18px; left: 18px; z-index: 99999; }
+        #nt-ai-trigger { background: linear-gradient(135deg, #0f172a, #1e293b); color: #f8fafc; border: 1.5px solid #3b82f6; border-radius: 50px; padding: 10px 18px; font-weight: 700; font-size: 13.5px; cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); display: inline-flex; align-items: center; gap: 8px; }
+        #nt-ai-window { display: none; position: fixed; bottom: 72px; left: 16px; width: 355px; max-width: calc(100vw - 32px); height: 470px; background: #0f172a; color: #f8fafc; border-radius: 16px; border: 1px solid #334155; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7); flex-direction: column; overflow: hidden; z-index: 100000; }
+        .chat-chips { display: flex; gap: 6px; padding: 8px 10px; background: #151f32; overflow-x: auto; border-top: 1px solid #26354d; white-space: nowrap; }
+        .chat-chip { background: rgba(59, 130, 246, 0.15); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); border-radius: 20px; padding: 4px 10px; font-size: 11.5px; cursor: pointer; font-weight: 600; transition: all 0.2s; }
+        .chat-chip:hover { background: #2563eb; color: #fff; }
+        footer { text-align: center; padding: 28px 16px 12px 16px; color: var(--text-muted); font-size: 13.5px; border-top: 1px solid var(--card-border); margin-top: 40px; }
+        footer a { color: var(--heading-color); text-decoration: none; }
+    
+        .post-meta { color: var(--text-muted); font-size: 14px; margin: 4px 0 6px; }
+        .post-content code { background: var(--bg-elevated); padding: 1px 6px; border-radius: 5px; direction: ltr; unicode-bidi: isolate; font-size: .9em; }
+        .post-content strong { color: var(--heading-color); }
+        .ai-note { margin-top: 28px; padding: 12px 16px; border-radius: 12px; background: var(--bg-elevated); border: 1px dashed var(--card-border); color: var(--text-muted); font-size: 13.5px; line-height: 1.8; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="brand-title">
+        <span>⚡ نيورال تك |</span>
+        <span>NeuralTech AI</span>
+    </a>
+    <div class="header-actions">
+        <a href="post_memory_efficient_speculative_decoding_edge_llm_en.html" class="btn-nav">🌐 English</a>
+        <a href="index.html" class="btn-nav">🏠 الرئيسية</a>
+        <button id="theme-toggle-btn" class="theme-btn" onclick="toggleThemeMode()" title="تبديل المظهر">☀️</button>
+    </div>
+</header>
+
+<div class="post-container">
+    <article class="post-card">
+        <img src="assets/covers/memory_efficient_speculative_decoding_edge_llm.jpg" alt="فك التشفير التخميني: تسريع النماذج اللغوية محلياً على الأجهزة المحدودة" class="post-hero" width="1280" height="720">
+        <div class="card-meta-top">
+            <span class="tag-pill">حوسبة الحافة</span>
+            <span class="audit-badge">✍️ كُتب بمساعدة الذكاء الاصطناعي</span>
+        </div>
+        <h1 class="post-h1">فك التشفير التخميني: تسريع النماذج اللغوية محلياً على الأجهزة المحدودة</h1>
+        <div class="post-meta">📅 <time datetime="2026-12-29">2026-12-29</time> • ⏱️ وقت القراءة: 3 دقائق</div>
+        <div class="telemetry-pill" id="nt-stats" style="display:none"></div>
+        <div class="takeaways-box">
+            <h3>💡 أبرز النقاط</h3>
+            <ul>
+            <li>معالجة عنق الزجاجة في استهلاك الذاكرة (Memory Bandwidth Bottleneck) المميز لفك التشفير الذاتي.</li>
+            <li>فكرة عمل فك التشفير التخميني (Speculative Decoding) عبر نموذج مساعد أصغر حجماً.</li>
+            <li>استراتيجية التحقق المتوازي (Parallel Verification) لتوليد رموز متعددة في تمريرة تدقيق واحدة.</li>
+            <li>كيفية بناء دورة التحقق خطوة بخطوة بالاعتماد على خوارزميات الرفض الموجه.</li>
+            </ul>
+        </div>
+        <div class="post-content">
+            <h2>تحدي الذاكرة في تشغيل النماذج اللغوية على الحافة</h2>
+            <p>يواجه تشغيل النماذج اللغوية الكبيرة (LLMs) على الأجهزة الطرفية مثل الحواسيب المحمولة والهواتف الذكية معضلة فيزيائية تتعلق بعرض نطاق الذاكرة (Memory Bandwidth). أثناء توليد النصوص المعتاد، يمر النموذج بمرحلة التوليد الذاتي (Autoregressive Generation)، حيث يُقرأ وزن كل مصفوفة في النموذج من الذاكرة العشوائية إلى وحدة المعالجة لتوليد رمز واحد فقط (Token) في كل دورة. هذا يعني أن وحدة الحساب تقضي وقتاً طويلاً في انتظار نقل البيانات بدلاً من إجراء الحسابات الفعلية.</p>
+            <p>تتفاقم هذه الأزمة في بيئات الحوسبة المقيدة (Edge Devices) التي تفتقر إلى ذواكر عالية السرعة مثل HBM المتوفرة في الخوادم الضخمة. ولذلك، حتى لو كانت المعالجات المدمجة قادرة على إجراء العمليات الحسابية بكفاءة، فإن سرعة توليد الكلمات تظل بطيئة جداً. لم تعد المشكلة الأساسية في سعة الذاكرة فحسب بعد استخدام الضغط والتكميم، بل في معدل نقل البيانات لكل رمز مولد.</p>
+            <h2>مفهوم فك التشفير التخميني وميكانيكية عمله</h2>
+            <p>يُعد فك التشفير التخميني (Speculative Decoding) من الحلول المبتكرة لكسر هذا القيد الحسابي دون المساس بدقة النموذج الأصلي إطلاقاً. تعتمد هذه التقنية على استخدام نموذج مساعد أصغر حجماً وأسرع بكثير (Draft Model) يعمل جنباً إلى جنب مع النموذج الأساسي الضخم والمستهدف (Target Model). يقوم النموذج الصغير بتخمين مسار تسلسلي مكوّن من عدة رموز بسرعة فائقة وبتكلفة منخفضة.</p>
+            <p>بعد أن يقترح النموذج الصغير مجموعة من الرموز، يُمرَّر هذا التسلسل دفعة واحدة إلى النموذج الأساسي لتقييمه في تمريرة أمامية موحدة (Single Forward Pass). وبما أن معالجة مصفوفة من عدة رموز دفعة واحدة تستغل سعة الحساب بشكل أفضل دون استهلاك مضاعف لنطاق الذاكرة، يستطيع النموذج الأساسي فحص وتصحيح التخمينات في زمن مقارب لزمن توليد رمز واحد بالطريقة التقليدية.</p>
+            <h2>خوارزمية القبول والرفض الرياضية</h2>
+            <p>يعتمد قرار اعتماد الرمز المقترح أو رفضه على معاينة احتمالات التوزيع المشروط. إذا كان احتمال الرمز المقترح تحت توزيع النموذج الأساسي أكبر من أو يساوي احتماله في النموذج المساعد، يُقبل الرمز مباشرة وبلا تردد. أما إذا كان النموذج المساعد قد أعطى وزناً مبالغاً فيه للرمز مقارنة بالنموذج الأساسي، يُطبق اختبار احتمال عشوائي متناسب للبت في قبول الرمز أو استبداله برمز مُصحح.</p>
+            <p>تضمن هذه الخوارزمية، المعروفة باسم أخذ العينات بالرفض المستهدف (Speculative Rejection Sampling)، أن المخرجات النهائية للعملية تتبع تماماً نفس التوزيع الإحصائي الأصلي للنموذج الكبير كما لو أنه قام بتوليدها بمفرده من البداية. وبمجرد رفض أول رمز غير مطابق، يتم إيقاف المسار التخميني وبدء دورة تخمين جديدة انطلاقاً من الرمز المعتمد الأخير.</p>
+            <h2>موازنة الأداء والتطبيق الفعلي في الأنظمة المدمجة</h2>
+            <p>لتحقيق تسريع ملموس على الأجهزة الطرفية، يجب مراعاة نسبة التوافق بين مفردات النموذجين واستخدام معمارية متناسقة في ترميز الرموز (Tokenizer). إذا كان النموذج المساعد غير دقيق بدرجة كافية، فستنخفض نسبة قبول التخمينات (Acceptance Rate)، مما يجعل العبء الإضافي لتشغيل النموذجين سلبياً على الأداء العام للنظام المدمج.</p>
+            <p>تعتمد المكتبات الحديثة المصممة لتشغيل الذكاء الاصطناعي محلياً مثل llama.cpp على دمج هذه الاستراتيجية لتشغيل نماذج التعليمات البرمجية وتوليد النصوص المعقدة. يتيح هذا النهج للمطورين تشغيل وظائف متقدمة داخل الجهاز دون الاعتماد على خوادم سحابية، مما يعزز الخصوصية ويقلل زمن الاستجابة في التطبيقات غير المتصلة بالإنترنت.</p>
+        </div>
+        <div class="post-content">
+            <h2>🐍 مثال عملي بلغة بايثون</h2>
+            <p>ينفذ الكود خوارزمية فحص الرموز المقترحة ومقارنة احتمالاتها بين النموذج المساعد والنموذج المستهدف لتحديد القبول أو الرفض. يوضح البرنامج كيف يتوقف فك التشفير التخميني فور مصادفة أول رفض لتعديل المسار وضمان صحة المخرجات رياضياً.</p>
+        </div>
+        <div class="code-wrapper">
+            <button class="copy-btn" onclick="copyArticleCode(this)">Copy</button>
+            <pre><code>import random
+
+def speculative_step(draft_probs, target_probs):
+    &quot;&quot;&quot;
+    محاكاة خطوة التحقق والقبول لفك التشفير التخميني
+    &quot;&quot;&quot;
+    accepted_tokens = []
+    for token, p_draft in draft_probs.items():
+        p_target = target_probs.get(token, 0.0)
+        
+        # معيار القبول الإحصائي
+        if p_draft &lt;= p_target:
+            accepted_tokens.append((token, &quot;مقبول كلياً&quot;))
+        else:
+            # فحص الرفض مع احتمال متناسب
+            acceptance_threshold = p_target / p_draft
+            if random.random() &lt; acceptance_threshold:
+                accepted_tokens.append((token, &quot;مقبول باحتمال نسبي&quot;))
+            else:
+                accepted_tokens.append((token, &quot;مرفوض ومُصحح&quot;))
+                break  # التوقف عند أول رفض لتصحيح المسار
+                
+    return accepted_tokens
+
+# محاكاة احتمالات 3 رموز متتالية مقترحة
+draft_tokens = {&#x27;الذكاء&#x27;: 0.8, &#x27;الاصطناعي&#x27;: 0.7, &#x27;الطرفي&#x27;: 0.3}
+target_tokens = {&#x27;الذكاء&#x27;: 0.85, &#x27;الاصطناعي&#x27;: 0.65, &#x27;الطرفي&#x27;: 0.1}
+
+random.seed(42)
+results = speculative_step(draft_tokens, target_tokens)
+for token, status in results:
+    print(f&quot;الرمز: &#x27;{token}&#x27; -&gt; الحالة: {status}&quot;)</code></pre>
+        </div>
+        <div class="ai-note">كُتب هذا المقال آلياً بالذكاء الاصطناعي ضمن النشر اليومي لموقع نيورال تك، وقد يحتوي أخطاء. جرّب الكود وتحقق منه قبل استعماله في مشاريعك، ويمكنك سؤال المساعد ✨ عن أي جزء.</div>
+    </article>
+</div>
+
+<footer>
+    © 2026 نيورال تك | NeuralTech AI — <a href="https://payhip.com/Youstor" target="_blank" rel="noopener">المتجر الرقمي</a>
+</footer>
+
+<script>
+function toggleThemeMode(){document.body.classList.toggle('light-mode');var l=document.body.classList.contains('light-mode');try{localStorage.setItem('nt_theme',l?'light':'dark');}catch(e){}var b=document.getElementById('theme-toggle-btn');if(b)b.textContent=l?'🌙':'☀️';}
+(function(){try{if(localStorage.getItem('nt_theme')==='light'){document.body.classList.add('light-mode');var b=document.getElementById('theme-toggle-btn');if(b)b.textContent='🌙';}}catch(e){}})();
+function copyArticleCode(btn){var c=btn.parentElement.querySelector('code');if(!c||!navigator.clipboard)return;navigator.clipboard.writeText(c.innerText).then(function(){var o=btn.textContent;btn.textContent='Copied ✓';setTimeout(function(){btn.textContent=o;},1500);});}
+</script>
+<script src="nt-chat.js" defer></script>
+<script src="nt-stats.js" defer></script>
+</body>
+</html>

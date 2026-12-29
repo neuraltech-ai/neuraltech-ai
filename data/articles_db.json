@@ -672,6 +672,27 @@
         "tag": "Semantic Search",
         "read_minutes": 3
       }
+    },
+    {
+      "slug": "memory_efficient_speculative_decoding_edge_llm",
+      "date": "2026-12-29",
+      "created": "2026-12-29T00:20:06+00:00",
+      "category": "On-Device & Edge AI",
+      "provider": "gemini:gemini-3.8-flash",
+      "cover": "assets/covers/memory_efficient_speculative_decoding_edge_llm.jpg",
+      "image_prompt": "A modern metallic microchip glowing with blue and amber circuit tracks on a sleek desk alongside a smartphone and a compact laptop in a dim, focused workspace environment. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "فك التشفير التخميني: تسريع النماذج اللغوية محلياً على الأجهزة المحدودة",
+        "description": "دليل هندسي لتسريع استدلال النماذج اللغوية الكبيرة على الأجهزة الطرفية عبر فك التشفير التخميني دون التأثير على جودة المخرجات.",
+        "tag": "حوسبة الحافة",
+        "read_minutes": 3
+      },
+      "en": {
+        "title": "Speculative Decoding: Accelerating Local LLMs on Resource-Constrained Hardware",
+        "description": "An engineering guide to accelerating large language model inference on edge devices using speculative decoding without degrading output quality.",
+        "tag": "Edge Computing",
+        "read_minutes": 3
+      }
     }
   ]
 }
