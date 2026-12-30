@@ -693,6 +693,27 @@
         "tag": "Edge Computing",
         "read_minutes": 3
       }
+    },
+    {
+      "slug": "event_driven_automation_change_data_capture",
+      "date": "2026-12-30",
+      "created": "2026-12-30T14:39:30+00:00",
+      "category": "Automation & Productivity",
+      "provider": "gemini:gemini-flash-latest",
+      "cover": "assets/covers/event_driven_automation_change_data_capture.jpg",
+      "image_prompt": "A clean, modern technical visualization of database transaction streams splitting into glowing data packets, passing through an organized digital dispatch gateway into multiple automated cloud services, isometric view, dark blue and copper palette, cinematic lighting. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "أتمتة تدفقات العمل المعتمدة على الأحداث عبر التقاط بيانات التغيير (CDC)",
+        "description": "دليل هندسي لتصميم خطوط أتمتة موثوقة تعتمد على تغييرات قواعد البيانات الفورية لتقليل الحمل التشغيلي وتحسين كفاءة المعالجة.",
+        "tag": "أتمتة البيانات",
+        "read_minutes": 4
+      },
+      "en": {
+        "title": "Automating Event-Driven Workflows via Change Data Capture (CDC)",
+        "description": "An engineering guide to designing reliable automation pipelines based on real-time database changes to lower operational overhead and boost processing efficiency.",
+        "tag": "Data Automation",
+        "read_minutes": 4
+      }
     }
   ]
 }
