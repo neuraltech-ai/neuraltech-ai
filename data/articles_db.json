@@ -714,6 +714,27 @@
         "tag": "Data Automation",
         "read_minutes": 4
       }
+    },
+    {
+      "slug": "clinical_adverse_drug_interaction_graphs",
+      "date": "2026-12-31",
+      "created": "2026-12-31T14:49:21+00:00",
+      "category": "AI in Healthcare",
+      "provider": "gemini:gemini-3.8-flash",
+      "cover": "assets/covers/clinical_adverse_drug_interaction_graphs.jpg",
+      "image_prompt": "A modern clinical pharmacy research laboratory with a computer monitor displaying an intricate glowing knowledge graph network connecting pharmaceutical molecules, surrounded by subtle medical diagnostic tools in a clean, professional lighting environment. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "اكتشاف التداخلات الدوائية الضارة برمجياً عبر الرسوم المعرفية والتعلم الإحصائي",
+        "description": "دليل عملي لبناء أنظمة فحص التداخلات الدوائية الضارة وتنبيه الفرق الطبية باستخدام هياكل الرسوم البيانية وقواعد الاستدلال المنطقي.",
+        "tag": "صحة رقمية",
+        "read_minutes": 4
+      },
+      "en": {
+        "title": "Detecting Adverse Drug Interactions Programmatically via Knowledge Graphs and Statistical Learning",
+        "description": "A practical guide to engineering adverse drug interaction detection systems and clinical alerting engines using graph data structures and rule-based inference.",
+        "tag": "Digital Health",
+        "read_minutes": 4
+      }
     }
   ]
 }
