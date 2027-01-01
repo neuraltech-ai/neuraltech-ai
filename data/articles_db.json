@@ -735,6 +735,27 @@
         "tag": "Digital Health",
         "read_minutes": 4
       }
+    },
+    {
+      "slug": "ai_ethics_governance_model_audit",
+      "date": "2027-01-01",
+      "created": "2027-01-01T15:25:03+00:00",
+      "category": "AI Ethics & Governance",
+      "provider": "pollinations:openai",
+      "cover": "assets/covers/ai_ethics_governance_model_audit.jpg",
+      "image_prompt": "English only: one sentence describing a concrete visual scene that represents THIS article's topic, no text in the image. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "حوكمة نموذج الذكاء الاصطناعي: كيفية تدقيق أنظمة RAG قبل الإنتاج",
+        "description": "دليل عملي لفحص استرجاع وتوليد النماذج لضمان الموثوقية والأمان",
+        "tag": "أخلاقيات",
+        "read_minutes": 5
+      },
+      "en": {
+        "title": "AI Model Governance: How to Audit RAG Systems Before Production",
+        "description": "A practical guide to evaluating retrieval and generation models to ensure reliability and safety",
+        "tag": "Ethics",
+        "read_minutes": 5
+      }
     }
   ]
 }
