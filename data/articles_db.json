@@ -756,6 +756,27 @@
         "tag": "Ethics",
         "read_minutes": 5
       }
+    },
+    {
+      "slug": "programmatic_contrastive_cot_prompting",
+      "date": "2027-01-02",
+      "created": "2027-01-02T13:58:16+00:00",
+      "category": "LLMs & Reasoning",
+      "provider": "gemini:gemini-3.8-flash",
+      "cover": "assets/covers/programmatic_contrastive_cot_prompting.jpg",
+      "image_prompt": "A modern minimalist chalkboard split down the middle, with a complex mathematical equation crossed out in muted red on the left side, and a clear, elegant logical proof written in bright white chalk on the right side, inside a warm quiet study. Editorial digital illustration for a tech article, cinematic lighting, rich detail, modern futuristic style, deep blue and violet palette, wide 16:9 composition, no text, no letters, no logos",
+      "ar": {
+        "title": "سلاسل الأفكار التباينية: تحسين استدلال النماذج عبر استكشاف الأخطاء وتصحيحها",
+        "description": "دليل عملي لتطبيق سلاسل الأفكار التباينية برمجياً لتقليص الأخطاء الشائعة وتحسين جودة استدلال النماذج اللغوية.",
+        "tag": "استدلال النماذج",
+        "read_minutes": 3
+      },
+      "en": {
+        "title": "Contrastive Chain-of-Thought: Enhancing Model Reasoning Through Error Exploration and Correction",
+        "description": "A practical guide to implementing contrastive chain-of-thought prompting programmatically to minimize common mistakes and boost LLM reasoning quality.",
+        "tag": "Model Reasoning",
+        "read_minutes": 3
+      }
     }
   ]
 }
